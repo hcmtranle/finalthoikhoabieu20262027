@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { CLASSES_CONFIG, DAYS_CONFIG, PRINT_SUBJECT_NAMES, SCHOOL_CONFIG, SUBJECT_COLORS, TIME_SLOTS } from '../data/tkbConfig';
 import { FullSchedule } from '../types/tkb';
 import { generateClassTemplateExcel } from '../utils/excelHelper';
-import { exportClassTimetableToPdf, triggerDirectPrint } from '../utils/pdfExportHelper';
+import { exportClassTimetableToPdf, printElementDirectly } from '../utils/pdfExportHelper';
+import { AdminReportHeader } from './AdminReportHeader';
 
 interface ClassViewProps {
   schedule: FullSchedule;
@@ -169,7 +170,7 @@ export const ClassView: React.FC<ClassViewProps> = ({
             
             {/* Lệnh In A4 Ngang */}
             <button
-              onClick={triggerDirectPrint}
+              onClick={() => printElementDirectly('classTimetablePrintArea', `TKB_Lop_${selectedClass}`)}
               className="px-3.5 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
               title="In trực tiếp Thời khóa biểu Lớp (Khổ ngang A4 chuẩn 1 mặt giấy)"
             >
@@ -232,32 +233,8 @@ export const ClassView: React.FC<ClassViewProps> = ({
       {/* 2. Class Timetable Container (In Chuẩn A4 Landscape) */}
       <div id="classTimetablePrintArea" className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         
-        {/* Header Hành chính Tiểu học (Hiển thị đẹp cả trên web và bản in) */}
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between border-b border-slate-200 pb-4 gap-4">
-          <div className="text-left space-y-1">
-            <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-              {SCHOOL_CONFIG.district}
-            </div>
-            <div className="text-base sm:text-lg font-black text-slate-900 uppercase">
-              {SCHOOL_CONFIG.name}
-            </div>
-            <div className="text-xs text-slate-600">
-              Quy mô: 29 Lớp học • 57 Cán bộ - Giáo viên
-            </div>
-          </div>
-
-          <div className="text-center sm:text-right space-y-1">
-            <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-              CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
-            </div>
-            <div className="text-xs font-semibold text-slate-700">
-              Độc lập - Tự do - Hạnh phúc
-            </div>
-            <div className="text-[11px] text-slate-500 italic">
-              Đông Hưng Thuận, Năm học {SCHOOL_CONFIG.year}
-            </div>
-          </div>
-        </div>
+        {/* Header Hành chính Tiểu học Chuẩn */}
+        <AdminReportHeader subTitle={`Khối ${cInfo?.grade} • Quy mô: 29 Lớp học • 57 Cán bộ - Giáo viên`} />
 
         {/* Tiêu đề chính của Thời khóa biểu lớp */}
         <div className="text-center py-2 space-y-1">

@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import { DAYS_CONFIG, PRINT_SUBJECT_NAMES, SCHOOL_CONFIG, SUBJECT_COLORS, TEACHERS_CONFIG, TIME_SLOTS } from '../data/tkbConfig';
 import { FullSchedule } from '../types/tkb';
 import { exportAllSpecialistsLessonPlansToExcel, exportTeacherLessonPlanToExcel } from '../utils/excelHelper';
-import { exportClassTimetableToPdf, triggerDirectPrint } from '../utils/pdfExportHelper';
+import { exportClassTimetableToPdf, printElementDirectly } from '../utils/pdfExportHelper';
 import { generateTeacherLessonPlans } from '../utils/solver';
+import { AdminReportHeader } from './AdminReportHeader';
 
 interface TeacherViewProps {
   schedule: FullSchedule;
@@ -21,7 +22,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
   isAdmin = false
 }) => {
   const [selectedType, setSelectedType] = useState<string>('specialist'); // 'all' | 'specialist' | 'partner' | 'gvcn'
-  const [viewMode, setViewMode] = useState<'plan' | 'grid'>('plan'); // 'plan' (Lịch Báo Giảng) | 'grid' (Lưới tuần)
+  const [viewMode, setViewMode] = useState<'grid' | 'plan'>('grid'); // 'grid' (Trang 1: Lưới tuần) | 'plan' (Trang 2: Sổ báo giảng chi tiết)
   const [isExportingPdf, setIsExportingPdf] = useState<boolean>(false);
 
   const teacherPlans = generateTeacherLessonPlans(schedule);
@@ -39,7 +40,8 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
   const handleExportPdf = async () => {
     setIsExportingPdf(true);
     try {
-      await exportClassTimetableToPdf('teacherTimetablePrintArea', currentPlan.teacherName.replace(/\s+/g, '_'));
+      const modeSuffix = viewMode === 'grid' ? 'TKB_Luoi' : 'So_Bao_Giang';
+      await exportClassTimetableToPdf('teacherTimetablePrintArea', `${currentPlan.teacherName.replace(/\s+/g, '_')}_${modeSuffix}`);
     } finally {
       setIsExportingPdf(false);
     }
@@ -116,29 +118,32 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
         <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           
           {/* Switch View Mode */}
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-slate-500 uppercase mr-1">Chế độ xem:</span>
-            <button
-              onClick={() => setViewMode('plan')}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
-                viewMode === 'plan'
-                  ? 'bg-indigo-700 text-white shadow-md'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-              }`}
-            >
-              <span>📋</span>
-              <span>Lịch Báo Giảng Tuần</span>
-            </button>
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-xs font-bold text-slate-500 uppercase mr-1">Trình bày:</span>
             <button
               onClick={() => setViewMode('grid')}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
                 viewMode === 'grid'
-                  ? 'bg-indigo-700 text-white shadow-md'
+                  ? 'bg-indigo-700 text-white shadow-md ring-2 ring-indigo-300'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
+              title="Trình bày Thời khóa biểu tuần dạng lưới (giống cách trình bày của GVCN)"
             >
-              <span>📅</span>
-              <span>Lưới TKB Tuần</span>
+              <span>📊</span>
+              <span>Trang 1: Bảng TKB Tuần (Dạng Lưới)</span>
+            </button>
+
+            <button
+              onClick={() => setViewMode('plan')}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
+                viewMode === 'plan'
+                  ? 'bg-indigo-700 text-white shadow-md ring-2 ring-indigo-300'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              }`}
+              title="Trình bày Lịch Báo Giảng tuần chi tiết (Phân phối chương trình)"
+            >
+              <span>📑</span>
+              <span>Trang 2: Sổ Báo Giảng Chi Tiết (PPCT)</span>
             </button>
           </div>
 
@@ -147,7 +152,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
             
             {/* Lệnh In A4 Ngang */}
             <button
-              onClick={triggerDirectPrint}
+              onClick={() => printElementDirectly('teacherTimetablePrintArea', `BaoGiang_${currentPlan.teacherName}`)}
               className="px-3.5 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition flex items-center gap-1 shadow-sm"
               title="In trực tiếp Lịch Báo Giảng / TKB Giáo viên (Khổ ngang A4 chuẩn)"
             >
@@ -222,32 +227,8 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
       {/* 2. MAIN TEACHER CONTAINER (IN A4 LANDSCAPE CHUẨN) */}
       <div id="teacherTimetablePrintArea" className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         
-        {/* Header Hành chính */}
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between border-b border-slate-200 pb-4 gap-4">
-          <div className="text-left space-y-1">
-            <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-              {SCHOOL_CONFIG.district}
-            </div>
-            <div className="text-base sm:text-lg font-black text-slate-900 uppercase">
-              {SCHOOL_CONFIG.name}
-            </div>
-            <div className="text-xs text-slate-600">
-              Tổ Chuyên Môn / Bộ Môn • Năm học {SCHOOL_CONFIG.year}
-            </div>
-          </div>
-
-          <div className="text-center sm:text-right space-y-1">
-            <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-              CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
-            </div>
-            <div className="text-xs font-semibold text-slate-700">
-              Độc lập - Tự do - Hạnh phúc
-            </div>
-            <div className="text-[11px] text-slate-500 italic">
-              Đông Hưng Thuận, Ngày xuất: {new Date().toLocaleDateString('vi-VN')}
-            </div>
-          </div>
-        </div>
+        {/* Header Hành chính Chuẩn */}
+        <AdminReportHeader subTitle="Tổ Chuyên Môn / Bộ Môn • Năm học 2026 - 2027" />
 
         {/* Tiêu đề Báo Giảng / TKB */}
         <div className="text-center py-2 space-y-1">
@@ -270,8 +251,135 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
           </div>
         </div>
 
-        {/* MODE 1: BẢNG LỊCH BÁO GIẢNG CHI TIẾT THEO TUẦN */}
-        {viewMode === 'plan' ? (
+        {/* TRÌNH BÀY DẠNG 1: BẢNG LƯỚI THỜI KHÓA BIỂU TUẦN CỦA GV (GIỐNG GVCN) */}
+        {viewMode === 'grid' ? (
+          <div className="overflow-x-auto rounded-xl border border-slate-300 shadow-inner">
+            <table className="w-full text-xs text-center border-collapse">
+              <thead>
+                <tr className="bg-gradient-to-r from-blue-900 via-indigo-900 to-blue-900 text-white font-bold text-xs uppercase tracking-wider">
+                  <th className="p-2.5 border-r border-indigo-700 w-16">Buổi</th>
+                  <th className="p-2.5 border-r border-indigo-700 w-16">Tiết</th>
+                  <th className="p-2.5 border-r border-indigo-700 w-24">Thời gian</th>
+                  {DAYS_CONFIG.map(day => (
+                    <th key={day.id} className="p-2.5 border-r border-indigo-700 last:border-r-0 min-w-[140px]">
+                      <div className="font-black text-sm text-yellow-300">{day.name}</div>
+                      <div className="text-[10px] font-medium text-blue-200">
+                        {currentPlan.periodsByDay[day.id] || 0} tiết dạy
+                      </div>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {TIME_SLOTS.map((ts, idx) => {
+                  if (ts.isBreak) {
+                    if (ts.period === 'lunch') {
+                      return (
+                        <tr key={`break-${idx}`} className="bg-slate-100/90 text-slate-600 font-bold border-y border-slate-300">
+                          <td colSpan={8} className="py-2 px-4 text-center text-[11px] tracking-wide bg-amber-50/70">
+                            <span className="mr-1.5">🍱</span>
+                            <span>{ts.name.toUpperCase()} ({ts.time}) — {ts.note}</span>
+                          </td>
+                        </tr>
+                      );
+                    }
+
+                    return (
+                      <tr key={`break-${idx}`} className="bg-slate-100/80 text-slate-500 font-semibold border-y border-slate-200">
+                        <td colSpan={7} className="py-1.5 px-4 text-center text-[11px] tracking-wide">
+                          <span className="mr-1.5">☕</span>
+                          <span>{ts.name.toUpperCase()} ({ts.time}) — {ts.note}</span>
+                        </td>
+                      </tr>
+                    );
+                  }
+
+                  const periodNum = ts.period as number;
+                  const isMorning = periodNum <= 4;
+                  const isFirstOfSession = periodNum === 1 || periodNum === 5;
+
+                  return (
+                    <tr
+                      key={`period-${periodNum}`}
+                      className={`border-b border-slate-200 ${
+                        periodNum % 2 === 0 ? 'bg-slate-50/60' : 'bg-white'
+                      }`}
+                    >
+                      {/* Buổi (gộp 5 dòng: 4 tiết + 1 hàng giải lao giữa buổi) */}
+                      {isFirstOfSession && (
+                        <td
+                          rowSpan={5}
+                          className={`p-2 border-r border-slate-300 font-black text-xs uppercase tracking-widest ${
+                            isMorning ? 'bg-blue-50/80 text-blue-900' : 'bg-amber-50/80 text-amber-900'
+                          }`}
+                        >
+                          {ts.session}
+                        </td>
+                      )}
+
+                      <td className="p-2 border-r border-slate-300 font-black text-slate-800 bg-slate-100/50">
+                        Tiết {periodNum}
+                      </td>
+
+                      <td className="p-2 border-r border-slate-300 font-mono text-[11px] text-slate-600 bg-slate-50">
+                        {ts.time}
+                      </td>
+
+                      {DAYS_CONFIG.map(day => {
+                        const matchingRows = currentPlan.scheduleRows.filter(
+                          r => r.dayId === day.id && r.period === periodNum
+                        );
+
+                        return (
+                          <td key={day.id} className="p-2 border-r border-slate-300 last:border-r-0">
+                            {matchingRows.length > 0 ? (
+                              <div className="space-y-1">
+                                {matchingRows.map((mRow, mIdx) => {
+                                  const subStyle = SUBJECT_COLORS[mRow.subjectCode] || {
+                                    bg: "bg-indigo-100",
+                                    border: "border-indigo-300",
+                                    text: "text-indigo-900"
+                                  };
+
+                                  return (
+                                    <div
+                                      key={mIdx}
+                                      className={`p-2 rounded-xl border flex flex-col items-center justify-center text-center shadow-xs transition ${
+                                        mRow.isConflict
+                                          ? 'bg-rose-100 border-rose-400 text-rose-900 animate-pulse font-bold'
+                                          : `${subStyle.bg} ${subStyle.border} ${subStyle.text}`
+                                      }`}
+                                    >
+                                      <div className="font-black text-sm text-blue-900 flex items-center gap-1">
+                                        <span>🏫</span>
+                                        <span>Lớp {mRow.classId}</span>
+                                      </div>
+                                      <div className="text-[11px] font-extrabold tracking-tight mt-0.5">
+                                        {PRINT_SUBJECT_NAMES[mRow.subjectCode] || mRow.subjectName}
+                                      </div>
+                                      {mRow.isConflict && (
+                                        <div className="text-[9px] text-rose-700 font-black uppercase mt-0.5">
+                                          ⚠️ Trùng tiết!
+                                        </div>
+                                      )}
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            ) : (
+                              <span className="text-slate-300 italic text-xs">-</span>
+                            )}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          /* TRÌNH BÀY DẠNG 2: BẢNG LỊCH BÁO GIẢNG CHI TIẾT THEO TIẾT PHÂN PHỐI CHƯƠNG TRÌNH */
           <div className="overflow-x-auto rounded-xl border border-slate-300 shadow-inner">
             <table className="w-full text-xs border-collapse">
               <thead>
@@ -327,7 +435,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                         </td>
                         <td className="p-2 border-r border-slate-300 text-center">
                           <span className={`px-2 py-0.5 rounded-lg border font-bold text-[11px] inline-block ${subStyle.bg} ${subStyle.border} ${subStyle.text}`}>
-                            {row.subjectName}
+                            {PRINT_SUBJECT_NAMES[row.subjectCode] || row.subjectName}
                           </span>
                         </td>
                         <td className="p-2 border-r border-slate-300 text-left px-3 text-slate-700 font-medium">
@@ -350,120 +458,6 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                     </td>
                   </tr>
                 )}
-              </tbody>
-            </table>
-          </div>
-        ) : (
-          /* MODE 2: BẢNG LƯỚI THỜI KHÓA BIỂU TUẦN CỦA GV */
-          <div className="overflow-x-auto rounded-xl border border-slate-300 shadow-inner">
-            <table className="w-full text-xs text-center border-collapse">
-              <thead>
-                <tr className="bg-gradient-to-r from-blue-900 via-indigo-900 to-blue-900 text-white font-bold text-xs uppercase tracking-wider">
-                  <th className="p-2.5 border-r border-indigo-700 w-16">Buổi</th>
-                  <th className="p-2.5 border-r border-indigo-700 w-16">Tiết</th>
-                  <th className="p-2.5 border-r border-indigo-700 w-24">Thời gian</th>
-                  {DAYS_CONFIG.map(day => (
-                    <th key={day.id} className="p-2.5 border-r border-indigo-700 last:border-r-0 min-w-[140px]">
-                      <div className="font-black text-sm text-yellow-300">{day.name}</div>
-                      <div className="text-[10px] font-medium text-blue-200">
-                        {currentPlan.periodsByDay[day.id] || 0} tiết
-                      </div>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {TIME_SLOTS.map((ts, idx) => {
-                  if (ts.isBreak) {
-                    return (
-                      <tr key={`break-${idx}`} className="bg-slate-100/90 text-slate-500 font-bold border-y border-slate-300">
-                        <td colSpan={8} className="py-2 px-4 text-center text-[11px] tracking-wide">
-                          <span>{ts.period === 'lunch' ? '🍱' : '☕'}</span>
-                          <span className="ml-1.5">{ts.name.toUpperCase()} ({ts.time})</span>
-                        </td>
-                      </tr>
-                    );
-                  }
-
-                  const periodNum = ts.period as number;
-                  const isMorning = periodNum <= 4;
-                  const isFirstOfSession = periodNum === 1 || periodNum === 5;
-
-                  return (
-                    <tr
-                      key={`period-${periodNum}`}
-                      className={`border-b border-slate-200 ${
-                        periodNum % 2 === 0 ? 'bg-slate-50/60' : 'bg-white'
-                      }`}
-                    >
-                      {isFirstOfSession && (
-                        <td
-                          rowSpan={4}
-                          className={`p-2 border-r border-slate-300 font-black text-xs uppercase tracking-widest ${
-                            isMorning ? 'bg-blue-50/80 text-blue-900' : 'bg-amber-50/80 text-amber-900'
-                          }`}
-                        >
-                          {ts.session}
-                        </td>
-                      )}
-
-                      <td className="p-2 border-r border-slate-300 font-black text-slate-800 bg-slate-100/50">
-                        Tiết {periodNum}
-                      </td>
-
-                      <td className="p-2 border-r border-slate-300 font-mono text-[11px] text-slate-600 bg-slate-50">
-                        {ts.time}
-                      </td>
-
-                      {DAYS_CONFIG.map(day => {
-                        const matchingRows = currentPlan.scheduleRows.filter(
-                          r => r.dayId === day.id && r.period === periodNum
-                        );
-
-                        return (
-                          <td key={day.id} className="p-2 border-r border-slate-300 last:border-r-0">
-                            {matchingRows.length > 0 ? (
-                              <div className="space-y-1">
-                                {matchingRows.map((mRow, mIdx) => {
-                                  const subStyle = SUBJECT_COLORS[mRow.subjectCode] || {
-                                    bg: "bg-indigo-100",
-                                    border: "border-indigo-300",
-                                    text: "text-indigo-900"
-                                  };
-
-                                  return (
-                                    <div
-                                      key={mIdx}
-                                      className={`p-2 rounded-xl border flex flex-col items-center text-center shadow-xs ${
-                                        mRow.isConflict
-                                          ? 'bg-rose-100 border-rose-400 text-rose-900 animate-pulse font-bold'
-                                          : `${subStyle.bg} ${subStyle.border} ${subStyle.text}`
-                                      }`}
-                                    >
-                                      <div className="font-black text-sm text-blue-900">
-                                        Lớp {mRow.classId}
-                                      </div>
-                                      <div className="text-[11px] font-bold">
-                                        {mRow.subjectName}
-                                      </div>
-                                      {mRow.isConflict && (
-                                        <div className="text-[9px] text-rose-700 font-black uppercase mt-0.5">
-                                          ⚠️ Trùng tiết!
-                                        </div>
-                                      )}
-                                    </div>
-                                  );
-                                })}
-                              </div>
-                            ) : (
-                              <span className="text-slate-300 italic text-xs">-</span>
-                            )}
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  );
-                })}
               </tbody>
             </table>
           </div>
