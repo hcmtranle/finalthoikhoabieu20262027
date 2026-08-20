@@ -1,0 +1,6 @@
+{
+  "name": "Hệ Thống Thời Khóa Biểu Tự Động - Tiểu Học Nguyễn An Khương",
+  "description": "Hệ thống thời khóa biểu tự động Trường Tiểu học Nguyễn An Khương (Năm học 2026 - 2027) - Phiên bản V2.4",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

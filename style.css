@@ -1,0 +1,244 @@
+/* STYLE.CSS - THỜI KHÓA BIỂU NGUYỄN AN KHƯƠNG (PHIÊN BẢN V2.4) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* On-screen Print Template Wrapper */
+.print-sheet {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+}
+
+.tkb-print-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1.5px solid #000000;
+  font-size: 11.5px;
+}
+
+.tkb-print-table th,
+.tkb-print-table td {
+  border: 1px solid #000000;
+  padding: 5px 4px;
+  text-align: center;
+  vertical-align: middle;
+  line-height: 1.25;
+}
+
+.tkb-print-table thead th {
+  background-color: #ffffff;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.tkb-print-table .session-col {
+  font-weight: 800;
+  font-size: 12px;
+  width: 55px;
+  text-align: center;
+}
+
+.tkb-print-table .period-col {
+  font-weight: 700;
+  width: 110px;
+  font-size: 11px;
+  text-align: center;
+}
+
+.tkb-print-table .period-time {
+  font-size: 10px;
+  font-weight: normal;
+  display: block;
+  color: #333333;
+}
+
+.tkb-print-table .subject-cell {
+  font-weight: 700;
+  font-size: 11.5px;
+  color: #000000;
+  /* Đảm bảo màu nền tô theo môn học (background-color inline) luôn hiển thị được cả trên
+     màn hình lẫn khi in/lưu PDF (một số trình duyệt cần khai báo riêng cho từng phần tử). */
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Chú thích màu môn học bên dưới bảng TKB lớp */
+.legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  padding: 0 2px;
+}
+
+.legend-title {
+  font-size: 10px;
+  font-weight: 800;
+  color: #1e293b;
+  margin-right: 2px;
+  white-space: nowrap;
+}
+
+.legend-chip {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid;
+  line-height: 1.4;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@media print {
+  .legend-bar {
+    margin-top: 5px !important;
+  }
+  .legend-title,
+  .legend-chip {
+    font-size: 9px !important;
+    padding: 1.5px 6px !important;
+  }
+}
+
+/* ========================================================= */
+/* STRICT A4 LANDSCAPE PRINT CONFIGURATION (EXACT 1 PAGE)   */
+/* ========================================================= */
+@page {
+  size: A4 landscape;
+  margin: 6mm 8mm 6mm 8mm;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print, 
+  header, 
+  nav, 
+  footer, 
+  #adminModal, 
+  .grade-filter-bar, 
+  .action-bar {
+    display: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Only display the currently active view panel during print */
+  .view-panel {
+    display: none !important;
+  }
+
+  body.print-view-class #panel-class {
+    display: block !important;
+  }
+
+  body.print-view-teacher #panel-teacher {
+    display: block !important;
+  }
+
+  body.print-view-master #panel-master {
+    display: block !important;
+  }
+
+  /* Default fallback if body class isn't set */
+  body:not(.print-view-teacher):not(.print-view-master) #panel-class {
+    display: block !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .print-header {
+    margin-bottom: 6px !important;
+  }
+
+  .print-title-box {
+    margin: 5px 0 !important;
+  }
+
+  .tkb-print-table {
+    width: 100% !important;
+    font-size: 11px !important;
+    border: 1.5px solid #000000 !important;
+  }
+
+  .tkb-print-table th,
+  .tkb-print-table td {
+    border: 1px solid #000000 !important;
+    padding: 4px 3px !important;
+    height: 28px !important;
+  }
+
+  .tkb-print-table thead th {
+    font-size: 11px !important;
+    padding: 5px 2px !important;
+  }
+
+  .print-signature-box {
+    margin-top: 10px !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-signature-name {
+    margin-top: 45px !important;
+  }
+}
