@@ -461,7 +461,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
             <div>
               <div className="font-bold uppercase text-slate-900">BAN GIÁM HIỆU</div>
               <div className="font-bold uppercase text-slate-900 mb-16">HIỆU TRƯỞNG</div>
-              <div className="font-bold text-slate-900">Hồ Thị Ngọc Diễm</div>
+              
             </div>
             <div className="font-black text-slate-900 text-sm">{SCHOOL_CONFIG.principal}</div>
           </div>
