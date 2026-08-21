@@ -52,7 +52,7 @@ export const SUBJECT_COLORS: { [code: string]: SubjectColor } = {
   "CDS": { bg: "bg-fuchsia-100", border: "border-fuchsia-300", text: "text-fuchsia-900", badge: "bg-fuchsia-600", name: "CLB Công dân số", hex: { bg: "#fae8ff", border: "#f0abfc", text: "#701a75" }, icon: "📱" },
   "CLB Stem": { bg: "bg-teal-100", border: "border-teal-300", text: "text-teal-900", badge: "bg-teal-600", name: "CLB Stem", hex: { bg: "#ccfbf1", border: "#5eead4", text: "#134e4a" }, icon: "💡" },
   "CLB KNS": { bg: "bg-amber-100", border: "border-amber-300", text: "text-amber-900", badge: "bg-amber-600", name: "CLB KNS", hex: { bg: "#fef3c7", border: "#fcd34d", text: "#78350f" }, icon: "🌟" },
-  "TA(BN)": { bg: "bg-blue-100", border: "border-blue-400", text: "text-blue-900", badge: "bg-blue-700", name: "Tiếng Anh\n(Bản ngữ)", hex: { bg: "#dbeafe", border: "#60a5fa", text: "#1e3a8a" }, icon: "🗣️" },
+  "TA(BN)": { bg: "bg-blue-100", border: "border-blue-400", text: "text-blue-900", badge: "bg-blue-700", name: "Tiếng Anh\nvới người NN", hex: { bg: "#dbeafe", border: "#60a5fa", text: "#1e3a8a" }, icon: "🗣️" },
   "TA(T-K)": { bg: "bg-cyan-100", border: "border-cyan-400", text: "text-cyan-900", badge: "bg-cyan-700", name: "Tiếng Anh\n(Toán-Khoa)", hex: { bg: "#cffafe", border: "#22d3ee", text: "#164e63" }, icon: "🔢" },
   "CLB Toán TD": { bg: "bg-emerald-100", border: "border-emerald-400", text: "text-emerald-900", badge: "bg-emerald-700", name: "CLB Toán Tư duy", hex: { bg: "#d1fae5", border: "#34d399", text: "#064e3b" }, icon: "🧠" },
   "Tự học": { bg: "bg-slate-100", border: "border-slate-300", text: "text-slate-800", badge: "bg-slate-600", name: "Tự học/học có hướng dẫn", hex: { bg: "#f1f5f9", border: "#cbd5e1", text: "#1e293b" }, icon: "📝" }
@@ -78,7 +78,7 @@ export const PRINT_SUBJECT_NAMES: { [code: string]: string } = {
   "CDS": "CLB Công dân số",
   "CLB Stem": "CLB Stem",
   "CLB KNS": "CLB KNS",
-  "TA(BN)": "Tiếng Anh\n(Bản ngữ)",
+  "TA(BN)": "Tiếng Anh\nvới người NN",
   "TA(T-K)": "Tiếng Anh\n(Toán-Khoa)",
   "CLB Toán TD": "CLB Toán Tư duy",
   "Tự học": "Tự học/học có hướng dẫn"
