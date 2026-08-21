@@ -100,8 +100,8 @@ export const CLASSES_CONFIG: { [id: string]: ClassInfo } = {
   "3.1": { grade: 3, gvcn: "gvcn_3_1", gvcnName: "Nguyễn Thị Thanh Trúc", gvcnShort: "Cô Trúc (3.1)", taTeacher: "t_ta_thy", gdtcTeacher: "t_tpt_nhi", anTeacher: "t_an_chau", thTeacher: "t_th_thai" },
   "3.2": { grade: 3, gvcn: "gvcn_3_2", gvcnName: "Nguyễn Hoàng Yến Nhi", gvcnShort: "Cô Yến Nhi (3.2)", taTeacher: "t_ta_thy", gdtcTeacher: "t_gdtc_phong", anTeacher: "t_an_chau", thTeacher: "t_th_thai" },
   "3.3": { grade: 3, gvcn: "gvcn_3_3", gvcnName: "Đỗ Thị Kim Anh", gvcnShort: "Cô Kim Anh (3.3)", taTeacher: "t_ta_tam", gdtcTeacher: "t_gdtc_phong", anTeacher: "t_an_chau", thTeacher: "t_th_thai" },
-  "3.4": { grade: 3, gvcn: "gvcn_3_4", gvcnName: "Phạm Thị Thanh Uyên", gvcnShort: "Cô Uyên (3.4)", taTeacher: "t_ta_tam", gdtcTeacher: "t_gdtc_phong", anTeacher: "t_an_chau", thTeacher: "t_th_thai" },
-  "3.5": { grade: 3, gvcn: "gvcn_3_5", gvcnName: "Võ Thị Yến Nhi", gvcnShort: "Cô Yến Nhi (3.5)", taTeacher: "t_ta_tam", gdtcTeacher: "t_gdtc_phong", anTeacher: "t_an_chau", thTeacher: "t_th_thai" },
+  "3.4": { grade: 3, gvcn: "gvcn_3_4", gvcnName: "Phạm Thị Thanh Uyên", gvcnShort: "Cô Uyên (3.4)", taTeacher: "t_ta_trang", gdtcTeacher: "t_gdtc_phong", anTeacher: "t_an_chau", thTeacher: "t_th_thai" },
+  "3.5": { grade: 3, gvcn: "gvcn_3_5", gvcnName: "Võ Thị Yến Nhi", gvcnShort: "Cô Yến Nhi (3.5)", taTeacher: "t_ta_trang", gdtcTeacher: "t_gdtc_phong", anTeacher: "t_an_chau", thTeacher: "t_th_thai" },
   "3.6": { grade: 3, gvcn: "gvcn_3_6", gvcnName: "Nguyễn Thanh Thảo", gvcnShort: "Cô Thảo (3.6)", taTeacher: "t_ta_trang", gdtcTeacher: "gvcn_3_6", anTeacher: "gvcn_3_6", thTeacher: "t_th_thai" },
   "4.1": { grade: 4, gvcn: "gvcn_4_1", gvcnName: "Phạm Thị Huế", gvcnShort: "Cô Huế (4.1)", taTeacher: "t_ta_phuong", gdtcTeacher: "t_gdtc_phong", anTeacher: "t_an_chau", thTeacher: "t_th_thai" },
   "4.2": { grade: 4, gvcn: "gvcn_4_2", gvcnName: "Trần Thị Thu Hương", gvcnShort: "Cô Thu Hương (4.2)", taTeacher: "t_ta_phuong", gdtcTeacher: "t_gdtc_phong", anTeacher: "t_an_chau", thTeacher: "t_th_thai" },
@@ -112,18 +112,18 @@ export const CLASSES_CONFIG: { [id: string]: ClassInfo } = {
   "5.1": { grade: 5, gvcn: "gvcn_5_1", gvcnName: "Nguyễn Thị Tuyết Mai", gvcnShort: "Cô Tuyết Mai (5.1)", taTeacher: "t_ta_trang", gdtcTeacher: "t_gdtc_phong", anTeacher: "t_an_chau", thTeacher: "t_th_thai" },
   "5.2": { grade: 5, gvcn: "gvcn_5_2", gvcnName: "Trần Nguyễn Trung Trực", gvcnShort: "Thầy Trực (5.2)", taTeacher: "t_ta_trang", gdtcTeacher: "t_gdtc_phong", anTeacher: "t_an_chau", thTeacher: "t_th_thai" },
   "5.3": { grade: 5, gvcn: "gvcn_5_3", gvcnName: "Đặng Kim Anh", gvcnShort: "Cô Kim Anh (5.3)", taTeacher: "t_ta_trang", gdtcTeacher: "t_gdtc_phong", anTeacher: "t_an_chau", thTeacher: "t_th_thai" },
-  "5.4": { grade: 5, gvcn: "gvcn_5_4", gvcnName: "Nguyễn Duy Đang", gvcnShort: "Thầy Đang (5.4)", taTeacher: "t_ta_trang", gdtcTeacher: "t_gdtc_phong", anTeacher: "t_an_chau", thTeacher: "t_th_thai" },
-  "5.5": { grade: 5, gvcn: "gvcn_5_5", gvcnName: "Huỳnh Ngọc Trâm", gvcnShort: "Cô Trâm (5.5)", taTeacher: "t_ta_trang", gdtcTeacher: "gvcn_5_5", anTeacher: "gvcn_5_5", thTeacher: "t_th_thai" }
+  "5.4": { grade: 5, gvcn: "gvcn_5_4", gvcnName: "Nguyễn Duy Đang", gvcnShort: "Thầy Đang (5.4)", taTeacher: "t_ta_tam", gdtcTeacher: "t_gdtc_phong", anTeacher: "t_an_chau", thTeacher: "t_th_thai" },
+  "5.5": { grade: 5, gvcn: "gvcn_5_5", gvcnName: "Huỳnh Ngọc Trâm", gvcnShort: "Cô Trâm (5.5)", taTeacher: "t_ta_tam", gdtcTeacher: "gvcn_5_5", anTeacher: "gvcn_5_5", thTeacher: "t_th_thai" }
 };
 
 export const INITIAL_TEACHERS: { [id: string]: TeacherInfo } = {
   "t_gdtc_phong": { id: "t_gdtc_phong", name: "Lưu Thanh Phong", short: "Thầy Phong (GDTC)", type: "specialist", subject: "GDTC", assigned: "12 lớp (Khối 3-5)" },
   "t_gdtc_tien": { id: "t_gdtc_tien", name: "Vũ Trần Hoàng Nhật Tiến", short: "Thầy Tiến (GDTC)", type: "specialist", subject: "GDTC", assigned: "11 lớp (Khối 1-2)" },
   "t_an_chau": { id: "t_an_chau", name: "Phạm Thị Hồng Châu", short: "Cô Châu (Âm nhạc)", type: "specialist", subject: "NT(ÂN)", assigned: "24 lớp" },
-  "t_ta_trang": { id: "t_ta_trang", name: "Khưu Thị Minh Trang", short: "Cô Trang (TA)", type: "specialist", subject: "TA", assigned: "6 lớp (3.6, 5.1-5.5)" },
+  "t_ta_trang": { id: "t_ta_trang", name: "Khưu Thị Minh Trang", short: "Cô Trang (TA)", type: "specialist", subject: "TA", assigned: "6 lớp (3.4-3.6, 5.1-5.3)" },
   "t_ta_phuong": { id: "t_ta_phuong", name: "Nguyễn Thị Kim Phượng", short: "Cô Phượng (TA)", type: "specialist", subject: "TA", assigned: "6 lớp (4.1-4.6)" },
   "t_ta_thy": { id: "t_ta_thy", name: "Nguyễn Thị Hữu Thy", short: "Cô Thy (TA)", type: "specialist", subject: "TA", assigned: "9 lớp (1.1-1.6, 2.1, 3.1-3.2)" },
-  "t_ta_tam": { id: "t_ta_tam", name: "Tăng Thị Minh Tâm", short: "Cô Tâm (TA)", type: "specialist", subject: "TA", assigned: "8 lớp (2.2-2.6, 3.3-3.5)" },
+  "t_ta_tam": { id: "t_ta_tam", name: "Tăng Thị Minh Tâm", short: "Cô Tâm (TA)", type: "specialist", subject: "TA", assigned: "8 lớp (2.2-2.6, 3.3, 5.4-5.5)" },
   "t_th_thai": { id: "t_th_thai", name: "Phạm Lê Hoàng Thái", short: "Thầy Thái (Tin học)", type: "specialist", subject: "TH", assigned: "25 lớp" },
   "t_tpt_nhi": { id: "t_tpt_nhi", name: "Lê Phạm Yến Nhi", short: "Cô Yến Nhi (TPT)", type: "specialist", subject: "HĐTN(CC)", assigned: "Toàn trường (29 lớp) + GDTC 3.1" },
 

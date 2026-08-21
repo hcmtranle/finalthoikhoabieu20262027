@@ -61,6 +61,20 @@ export default function App() {
   });
 
   // Toast message state
+  
+  useEffect(() => {
+    fetch('/api/schedule')
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.schedule) {
+          setSchedule(data.schedule);
+          // Sync it to localStorage as well just in case
+          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(data.schedule));
+        }
+      })
+      .catch(err => console.error("Could not fetch schedule from server:", err));
+  }, []);
+
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
@@ -73,6 +87,14 @@ export default function App() {
     setSchedule(newSched);
     try {
       localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(newSched));
+      // Save to server so it's globally persistent
+      fetch('/api/schedule', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ schedule: newSched })
+      }).catch(err => console.error("Error saving schedule to server:", err));
     } catch (e) {
       console.error("LocalStorage save error:", e);
     }

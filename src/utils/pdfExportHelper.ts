@@ -1,4 +1,4 @@
-import html2canvas from 'html2canvas';
+import * as htmlToImage from 'html-to-image';
 import jsPDF from 'jspdf';
 
 /**
@@ -12,16 +12,12 @@ export async function exportClassTimetableToPdf(elementId: string, titleName: st
   }
 
   try {
-    // Render element thành canvas chất lượng cao
-    const canvas = await html2canvas(element, {
-      scale: 2, // 2x scale for sharp text & crisp lines
-      useCORS: true,
-      logging: false,
-      backgroundColor: '#ffffff',
-      windowWidth: element.scrollWidth
+    // Render element thành PNG bằng html-to-image (hỗ trợ oklch và modern CSS)
+    const imgData = await htmlToImage.toPng(element, {
+      quality: 1.0,
+      pixelRatio: 2, // 2x scale for sharp text
+      backgroundColor: '#ffffff'
     });
-
-    const imgData = canvas.toDataURL('image/png');
 
     // Khởi tạo file PDF A4 khổ ngang (Landscape: 297mm x 210mm)
     const pdf = new jsPDF({
@@ -36,8 +32,15 @@ export async function exportClassTimetableToPdf(elementId: string, titleName: st
     const availableWidth = pdfWidth - margin * 2;
     const availableHeight = pdfHeight - margin * 2;
 
-    const imgWidth = canvas.width;
-    const imgHeight = canvas.height;
+    // Lấy kích thước ảnh để tính tỷ lệ
+    const img = new Image();
+    img.src = imgData;
+    await new Promise((resolve) => {
+      img.onload = resolve;
+    });
+
+    const imgWidth = img.width;
+    const imgHeight = img.height;
 
     // Tính tỷ lệ co giãn để vừa khít 1 trang A4 ngang
     const ratio = Math.min(availableWidth / imgWidth, availableHeight / imgHeight);
@@ -69,85 +72,101 @@ export function printElementDirectly(elementId: string, titleName: string = "Th�
   }
 
   try {
-    // Tạo iframe ẩn chuyên biệt cho lệnh in để không bị ảnh hưởng bởi iFrame sandbox
-    const printFrame = document.createElement('iframe');
-    printFrame.style.position = 'fixed';
-    printFrame.style.right = '0';
-    printFrame.style.bottom = '0';
-    printFrame.style.width = '0';
-    printFrame.style.height = '0';
-    printFrame.style.border = '0';
-    document.body.appendChild(printFrame);
-
-    const frameDoc = printFrame.contentWindow?.document || printFrame.contentDocument;
-    if (!frameDoc) {
-      window.print();
-      return;
+    // Xóa container cũ nếu còn sót lại
+    const oldContainer = document.getElementById('print-container-temp');
+    if (oldContainer) {
+      oldContainer.remove();
+    }
+    const oldStyle = document.getElementById('print-style-temp');
+    if (oldStyle) {
+      oldStyle.remove();
     }
 
-    // Thu thập toàn bộ style hiện có của trang web
-    let stylesHtml = '';
-    const styleElements = document.querySelectorAll('style, link[rel="stylesheet"]');
-    styleElements.forEach(s => {
-      stylesHtml += s.outerHTML;
-    });
+    // Tạo một container mới chứa bản sao của element
+    const printContainer = document.createElement('div');
+    printContainer.id = 'print-container-temp';
+    
+    // Sao chép nội dung element
+    const clone = element.cloneNode(true) as HTMLElement;
+    printContainer.appendChild(clone);
+    document.body.appendChild(printContainer);
 
-    frameDoc.open();
-    frameDoc.write(`
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <title>${titleName}</title>
-          <meta charset="utf-8" />
-          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-          ${stylesHtml}
-          <style>
-            @page {
-              size: A4 landscape;
-              margin: 8mm 10mm;
-            }
-            body {
-              background: white !important;
-              color: black !important;
-              font-family: system-ui, -apple-system, sans-serif;
-              margin: 0;
-              padding: 0;
-              -webkit-print-color-adjust: exact !important;
-              print-color-adjust: exact !important;
-            }
-            .no-print, button {
-              display: none !important;
-            }
-            table {
-              width: 100% !important;
-              border-collapse: collapse !important;
-            }
-            th, td {
-              border-color: #94a3b8 !important;
-            }
-          </style>
-        </head>
-        <body class="p-2">
-          ${element.outerHTML}
-          <script>
-            window.onload = function() {
-              setTimeout(function() {
-                window.focus();
-                window.print();
-              }, 250);
-            };
-          </script>
-        </body>
-      </html>
-    `);
-    frameDoc.close();
+    // Chèn CSS chuyên dụng cho chế độ in
+    const style = document.createElement('style');
+    style.id = 'print-style-temp';
+    style.textContent = `
+      @media print {
+        /* Ẩn toàn bộ giao diện hiện tại */
+        body > *:not(#print-container-temp):not(script):not(style) {
+          display: none !important;
+        }
+        
+        /* Chỉ hiển thị container in */
+        #print-container-temp {
+          display: block !important;
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          height: 100%;
+          margin: 0;
+          padding: 0;
+          background: white;
+          color: black;
+          page-break-inside: avoid;
+        }
 
-    // Dọn dẹp sau khi in
-    setTimeout(() => {
-      if (printFrame.parentNode) {
-        printFrame.parentNode.removeChild(printFrame);
+        /* Ẩn các nút bấm bên trong bản in */
+        #print-container-temp .no-print,
+        #print-container-temp button {
+          display: none !important;
+        }
+
+        /* Ép vừa khít 1 trang A4 ngang */
+        @page {
+          size: A4 landscape;
+          margin: 5mm;
+        }
+
+        /* Thu nhỏ các thành phần để vừa 1 mặt giấy */
+        #print-container-temp table {
+          page-break-inside: avoid !important;
+        }
+        #print-container-temp tr {
+          page-break-inside: avoid !important;
+          page-break-after: auto !important;
+        }
       }
-    }, 4000);
+
+      /* Ẩn container in trên màn hình thường */
+      @media screen {
+        #print-container-temp {
+          display: none !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Đổi tiêu đề tài liệu tạm thời để tên file in/PDF đẹp hơn
+    const originalTitle = document.title;
+    document.title = titleName;
+
+    // Gọi lệnh in của trình duyệt
+    setTimeout(() => {
+      window.print();
+      
+      // Phục hồi lại sau khi in (chờ một chút để hộp thoại in xuất hiện xong)
+      setTimeout(() => {
+        document.title = originalTitle;
+        if (printContainer.parentNode) {
+          printContainer.parentNode.removeChild(printContainer);
+        }
+        if (style.parentNode) {
+          style.parentNode.removeChild(style);
+        }
+      }, 1000);
+    }, 100);
+
   } catch (err) {
     console.warn("Thử phương thức in dự phòng:", err);
     window.print();
