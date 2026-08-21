@@ -88,6 +88,7 @@ export function printElementDirectly(elementId: string, titleName: string = "Th�
     
     // Sao chép nội dung element
     const clone = element.cloneNode(true) as HTMLElement;
+    clone.classList.remove('hidden');
     printContainer.appendChild(clone);
     document.body.appendChild(printContainer);
 

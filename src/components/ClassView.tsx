@@ -80,7 +80,7 @@ export const ClassView: React.FC<ClassViewProps> = ({
       );
     }
     return (
-      <span className="font-extrabold text-xs sm:text-sm tracking-tight leading-tight">
+      <span className="font-extrabold text-xs sm:text-sm tracking-tight leading-tight whitespace-pre-line text-center block">
         {PRINT_SUBJECT_NAMES[subCode] || subCode}
       </span>
     );
@@ -168,15 +168,7 @@ export const ClassView: React.FC<ClassViewProps> = ({
           {/* Action buttons */}
           <div className="flex items-center gap-2 flex-wrap">
             
-            {/* Lệnh In A4 Ngang */}
-            <button
-              onClick={() => printElementDirectly('classTimetablePrintArea', `TKB_Lop_${selectedClass}`)}
-              className="px-3.5 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
-              title="In trực tiếp Thời khóa biểu Lớp (Khổ ngang A4 chuẩn 1 mặt giấy)"
-            >
-              <span>🖨️</span>
-              <span>In A4 Ngang</span>
-            </button>
+            
 
             {/* Xuất file PDF A4 Ngang */}
             <button

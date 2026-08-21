@@ -6,7 +6,6 @@ interface NavigationProps {
   currentView: TabView;
   onViewChange: (view: TabView) => void;
   isAdmin: boolean;
-  onPrint: () => void;
   onExportExcel: () => void;
 }
 
@@ -14,7 +13,6 @@ export const Navigation: React.FC<NavigationProps> = ({
   currentView,
   onViewChange,
   isAdmin,
-  onPrint,
   onExportExcel
 }) => {
   return (
@@ -87,14 +85,7 @@ export const Navigation: React.FC<NavigationProps> = ({
 
           {/* Action Utilities (Print & Export) */}
           <div className="flex items-center gap-2 flex-shrink-0">
-            <button
-              onClick={onPrint}
-              className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
-              title="In hoặc lưu file PDF theo khổ giấy A4 Ngang chuẩn"
-            >
-              <span>🖨️</span>
-              <span>In A4 Ngang</span>
-            </button>
+            
 
             <button
               onClick={onExportExcel}

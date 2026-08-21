@@ -150,15 +150,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
           {/* Action Buttons for Teacher View */}
           <div className="flex items-center gap-2 flex-wrap">
             
-            {/* Lệnh In A4 Ngang */}
-            <button
-              onClick={() => printElementDirectly('teacherTimetablePrintArea', `BaoGiang_${currentPlan.teacherName}`)}
-              className="px-3.5 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition flex items-center gap-1 shadow-sm"
-              title="In trực tiếp Lịch Báo Giảng / TKB Giáo viên (Khổ ngang A4 chuẩn)"
-            >
-              <span>🖨️</span>
-              <span>In A4 Ngang</span>
-            </button>
+            
 
             {/* Xuất file PDF A4 Ngang */}
             <button
@@ -354,7 +346,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                                         <span>🏫</span>
                                         <span>Lớp {mRow.classId}</span>
                                       </div>
-                                      <div className="text-[11px] font-extrabold tracking-tight mt-0.5">
+                                      <div className="text-[11px] font-extrabold tracking-tight mt-0.5 whitespace-pre-line text-center">
                                         {PRINT_SUBJECT_NAMES[mRow.subjectCode] || mRow.subjectName}
                                       </div>
                                       {mRow.isConflict && (
@@ -434,7 +426,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                           Lớp {row.classId}
                         </td>
                         <td className="p-2 border-r border-slate-300 text-center">
-                          <span className={`px-2 py-0.5 rounded-lg border font-bold text-[11px] inline-block ${subStyle.bg} ${subStyle.border} ${subStyle.text}`}>
+                          <span className={`px-2 py-0.5 rounded-lg border font-bold text-[11px] inline-block whitespace-pre-line text-center ${subStyle.bg} ${subStyle.border} ${subStyle.text}`}>
                             {PRINT_SUBJECT_NAMES[row.subjectCode] || row.subjectName}
                           </span>
                         </td>
@@ -467,8 +459,9 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
         <div className="pt-6 pb-2 grid grid-cols-2 text-center text-xs sm:text-sm font-semibold text-slate-800 gap-6">
           <div className="space-y-16">
             <div>
-              <div className="font-bold uppercase text-slate-900">BAN GIÁM HIỆU / TỔ TRƯỞNG CHUYÊN MÔN</div>
-              <div className="text-[11px] text-slate-500 italic">(Duyệt và ký tên)</div>
+              <div className="font-bold uppercase text-slate-900">BAN GIÁM HIỆU</div>
+              <div className="font-bold uppercase text-slate-900 mb-16">HIỆU TRƯỞNG</div>
+              <div className="font-bold text-slate-900">Hồ Thị Ngọc Diễm</div>
             </div>
             <div className="font-black text-slate-900 text-sm">{SCHOOL_CONFIG.principal}</div>
           </div>

@@ -13,6 +13,7 @@ interface HeaderProps {
   auditScore: number;
   totalRules: number;
   currentSchedule: FullSchedule;
+  onPrintAll: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -23,7 +24,8 @@ export const Header: React.FC<HeaderProps> = ({
   onResetToDefault,
   auditScore,
   totalRules,
-  currentSchedule
+  currentSchedule,
+  onPrintAll
 }) => {
   const [isZipping, setIsZipping] = React.useState(false);
 
@@ -54,9 +56,7 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
               <h1 className="text-lg sm:text-xl font-black tracking-tight text-white flex items-center gap-2">
                 {SCHOOL_CONFIG.name}
-                <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-bold uppercase tracking-wider">
-                  V2.4 (tkbnak2627V2)
-                </span>
+                
               </h1>
               <div className="text-xs text-blue-200 mt-0.5 flex flex-wrap items-center gap-2 sm:gap-3">
                 <span className="font-medium">📅 Năm học {SCHOOL_CONFIG.year}</span>
@@ -94,13 +94,23 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Nút Tải file nén tkbnak2627V2.zip cho GitHub - Chỉ hiển thị khi đăng nhập quyền Admin */}
             {isAdmin && (
               <button
+                onClick={onPrintAll}
+                className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold border border-blue-400/40 shadow-md transition flex items-center gap-1.5"
+                title="Xuất PDF khổ ngang tất cả các lớp toàn trường"
+              >
+                <span>🖨️</span>
+                <span>In / Xuất PDF Toàn Trường</span>
+              </button>
+            )}
+            {isAdmin && (
+              <button
                 onClick={handleDownloadZip}
                 disabled={isZipping}
                 className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold border border-indigo-400/40 shadow-md transition flex items-center gap-1.5"
-                title="Tải gói mã nguồn hoàn chỉnh tkbnak2627V2.zip để đưa lên GitHub branch mới"
+                title="Tải gói mã nguồn hoàn chỉnh dạng .zip"
               >
                 <span>{isZipping ? "⏳" : "📦"}</span>
-                <span>{isZipping ? "Đang nén..." : "Tải Zip (tkbnak2627V2)"}</span>
+                <span>{isZipping ? "Đang nén..." : "Tải Zip"}</span>
               </button>
             )}
 

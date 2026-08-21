@@ -3,6 +3,8 @@ import initialScheduleData from './data/initialSchedule.json';
 import { CLASSES_CONFIG, SCHOOL_CONFIG } from './data/tkbConfig';
 import { ClassSchedule, FullSchedule, PeriodSlot, SyncReport } from './types/tkb';
 import { Header } from './components/Header';
+import { AllClassesPrintView } from './components/AllClassesPrintView';
+import { printElementDirectly } from './utils/pdfExportHelper';
 import { Navigation, TabView } from './components/Navigation';
 import { ClassView } from './components/ClassView';
 import { TeacherView } from './components/TeacherView';
@@ -76,6 +78,11 @@ export default function App() {
   }, []);
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  
+  const handlePrintAll = () => {
+    printElementDirectly('allClassesPrintArea', 'TKB_Toan_Truong');
+  };
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -215,6 +222,7 @@ export default function App() {
         auditScore={auditData.score}
         totalRules={auditData.total}
         currentSchedule={schedule}
+        onPrintAll={handlePrintAll}
       />
 
       {/* Navigation */}
@@ -222,7 +230,7 @@ export default function App() {
         currentView={currentView}
         onViewChange={(view) => setCurrentView(view)}
         isAdmin={isAdmin}
-        onPrint={handlePrint}
+        
         onExportExcel={handleExportExcel}
       />
 
@@ -263,6 +271,7 @@ export default function App() {
         {currentView === 'data' && (
           <DataView schedule={schedule} />
         )}
+        <AllClassesPrintView schedule={schedule} />
       </main>
 
       {/* Footer */}

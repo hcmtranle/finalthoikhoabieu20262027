@@ -119,7 +119,7 @@ export const QuickEditCellModal: React.FC<QuickEditCellModalProps> = ({
                 >
                   <span className="text-base">{item.icon || "📖"}</span>
                   <div className="min-w-0">
-                    <div className="truncate font-bold">{item.name}</div>
+                    <div className="whitespace-pre-line text-left font-bold">{item.name}</div>
                     <div className="text-[10px] opacity-75 font-mono">[{code}]</div>
                   </div>
                 </button>
