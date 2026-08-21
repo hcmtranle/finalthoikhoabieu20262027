@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script type="module" src="/@vite/client"></script>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thời Khóa Biểu & Lịch Báo Giảng — Trường TH Nguyễn An Khương (2026 - 2027)</title>
+    <meta name="description" content="Hệ thống Thời Khóa Biểu Tự Động Hóa & Lịch Báo Giảng Giáo Viên Bộ Môn — Trường Tiểu học Nguyễn An Khương" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="/_aistudio-iframe.js?v=2f1c016a"></script></head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
