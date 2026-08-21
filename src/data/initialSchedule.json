@@ -1552,7 +1552,7 @@
       },
       "T3": {
         "1": {
-          "subject": "TV",
+          "subject": "Toán",
           "teacher_id": "gvcn_2_3",
           "teacher_name": "Cô Hải Yến (2.3)"
         },
@@ -1577,7 +1577,7 @@
           "teacher_name": "Thầy Tiến (GDTC)"
         },
         "6": {
-          "subject": "Toán",
+          "subject": "TV",
           "teacher_id": "gvcn_2_3",
           "teacher_name": "Cô Hải Yến (2.3)"
         },
@@ -1754,7 +1754,7 @@
           "teacher_name": "Cô Gia Linh (2.4)"
         },
         "4": {
-          "subject": "TV",
+          "subject": "Toán",
           "teacher_id": "gvcn_2_4",
           "teacher_name": "Cô Gia Linh (2.4)"
         },
@@ -1769,7 +1769,7 @@
           "teacher_name": "Thầy Thái (Tin học)"
         },
         "7": {
-          "subject": "Toán",
+          "subject": "TV",
           "teacher_id": "gvcn_2_4",
           "teacher_name": "Cô Gia Linh (2.4)"
         }
@@ -2128,7 +2128,7 @@
           "teacher_name": "Cô Hằng (2.6)"
         },
         "4": {
-          "subject": "TV",
+          "subject": "TNXH",
           "teacher_id": "gvcn_2_6",
           "teacher_name": "Cô Hằng (2.6)"
         },
@@ -2143,7 +2143,7 @@
           "teacher_name": "Cô Hằng (2.6)"
         },
         "7": {
-          "subject": "TNXH",
+          "subject": "TV",
           "teacher_id": "gvcn_2_6",
           "teacher_name": "Cô Hằng (2.6)"
         }
@@ -2273,7 +2273,7 @@
           "teacher_name": "Cô Yến Nhi (TPT)"
         },
         "3": {
-          "subject": "TV",
+          "subject": "Tự học",
           "teacher_id": "gvcn_3_1",
           "teacher_name": "Cô Trúc (3.1)"
         },
@@ -2298,7 +2298,7 @@
           "teacher_name": "GV KNS (1)"
         },
         "8": {
-          "subject": "Tự học",
+          "subject": "TV",
           "teacher_id": "gvcn_3_1",
           "teacher_name": "Cô Trúc (3.1)"
         }
@@ -2485,7 +2485,7 @@
           "teacher_name": "Cô Yến Nhi (3.2)"
         },
         "3": {
-          "subject": "TV",
+          "subject": "Tự học",
           "teacher_id": "gvcn_3_2",
           "teacher_name": "Cô Yến Nhi (3.2)"
         },
@@ -2594,7 +2594,7 @@
           "teacher_name": "GV Toán TD (2)"
         },
         "8": {
-          "subject": "Tự học",
+          "subject": "TV",
           "teacher_id": "gvcn_3_2",
           "teacher_name": "Cô Yến Nhi (3.2)"
         }
@@ -2697,7 +2697,7 @@
           "teacher_name": "Cô Kim Anh (3.3)"
         },
         "3": {
-          "subject": "TV",
+          "subject": "Tự học",
           "teacher_id": "gvcn_3_3",
           "teacher_name": "Cô Kim Anh (3.3)"
         },
@@ -2806,7 +2806,7 @@
           "teacher_name": "Cô Kim Anh (3.3)"
         },
         "8": {
-          "subject": "Tự học",
+          "subject": "Toán",
           "teacher_id": "gvcn_3_3",
           "teacher_name": "Cô Kim Anh (3.3)"
         }
@@ -2843,7 +2843,7 @@
           "teacher_name": "GV IC3 (1)"
         },
         "7": {
-          "subject": "Toán",
+          "subject": "TV",
           "teacher_id": "gvcn_3_3",
           "teacher_name": "Cô Kim Anh (3.3)"
         },
@@ -2909,7 +2909,7 @@
           "teacher_name": "Cô Uyên (3.4)"
         },
         "3": {
-          "subject": "TV",
+          "subject": "Tự học",
           "teacher_id": "gvcn_3_4",
           "teacher_name": "Cô Uyên (3.4)"
         },
@@ -3018,7 +3018,7 @@
           "teacher_name": "Cô Uyên (3.4)"
         },
         "8": {
-          "subject": "Tự học",
+          "subject": "Toán",
           "teacher_id": "gvcn_3_4",
           "teacher_name": "Cô Uyên (3.4)"
         }
@@ -3040,7 +3040,7 @@
           "teacher_name": "Cô Châu (Âm nhạc)"
         },
         "4": {
-          "subject": "Toán",
+          "subject": "TV",
           "teacher_id": "gvcn_3_4",
           "teacher_name": "Cô Uyên (3.4)"
         },
@@ -3328,12 +3328,12 @@
           "teacher_name": "Cô Yến Nhi (TPT)"
         },
         "2": {
-          "subject": "TV",
-          "teacher_id": "gvcn_3_6",
-          "teacher_name": "Cô Thảo (3.6)"
+          "subject": "TA",
+          "teacher_id": "t_ta_trang",
+          "teacher_name": "Cô Trang (TA)"
         },
         "3": {
-          "subject": "TV",
+          "subject": "Tự học",
           "teacher_id": "gvcn_3_6",
           "teacher_name": "Cô Thảo (3.6)"
         },
@@ -3343,19 +3343,19 @@
           "teacher_name": "Cô Thảo (3.6)"
         },
         "5": {
-          "subject": "TA",
-          "teacher_id": "t_ta_trang",
-          "teacher_name": "Cô Trang (TA)"
+          "subject": "TV",
+          "teacher_id": "gvcn_3_6",
+          "teacher_name": "Cô Thảo (3.6)"
         },
         "6": {
-          "subject": "TA",
-          "teacher_id": "t_ta_trang",
-          "teacher_name": "Cô Trang (TA)"
-        },
-        "7": {
           "subject": "Toán",
           "teacher_id": "gvcn_3_6",
           "teacher_name": "Cô Thảo (3.6)"
+        },
+        "7": {
+          "subject": "TA",
+          "teacher_id": "t_ta_trang",
+          "teacher_name": "Cô Trang (TA)"
         },
         "8": {
           "subject": "Tự học",
@@ -3442,7 +3442,7 @@
           "teacher_name": "Cô Thảo (3.6)"
         },
         "8": {
-          "subject": "Tự học",
+          "subject": "TV",
           "teacher_id": "gvcn_3_6",
           "teacher_name": "Cô Thảo (3.6)"
         }
@@ -3464,7 +3464,7 @@
           "teacher_name": "Thầy Thái (Tin học)"
         },
         "4": {
-          "subject": "TV",
+          "subject": "Toán",
           "teacher_id": "gvcn_3_6",
           "teacher_name": "Cô Thảo (3.6)"
         },
@@ -3491,7 +3491,7 @@
       },
       "T6": {
         "1": {
-          "subject": "Toán",
+          "subject": "TV",
           "teacher_id": "gvcn_3_6",
           "teacher_name": "Cô Thảo (3.6)"
         },
@@ -3789,7 +3789,7 @@
       },
       "T3": {
         "1": {
-          "subject": "TV",
+          "subject": "Toán",
           "teacher_id": "gvcn_4_2",
           "teacher_name": "Cô Thu Hương (4.2)"
         },
@@ -3809,7 +3809,7 @@
           "teacher_name": "Cô Phượng (TA)"
         },
         "5": {
-          "subject": "Toán",
+          "subject": "TV",
           "teacher_id": "gvcn_4_2",
           "teacher_name": "Cô Thu Hương (4.2)"
         },
@@ -3969,7 +3969,7 @@
           "teacher_name": "Thầy Thắng (4.3)"
         },
         "3": {
-          "subject": "TV",
+          "subject": "LSĐL",
           "teacher_id": "gvcn_4_3",
           "teacher_name": "Thầy Thắng (4.3)"
         },
@@ -3994,7 +3994,7 @@
           "teacher_name": "GV STEM (3)"
         },
         "8": {
-          "subject": "LSĐL",
+          "subject": "Toán",
           "teacher_id": "gvcn_4_3",
           "teacher_name": "Thầy Thắng (4.3)"
         }
@@ -4105,7 +4105,7 @@
           "teacher_name": "Cô Phượng (TA)"
         },
         "5": {
-          "subject": "Toán",
+          "subject": "TV",
           "teacher_id": "gvcn_4_3",
           "teacher_name": "Thầy Thắng (4.3)"
         },
@@ -4213,7 +4213,7 @@
       },
       "T3": {
         "1": {
-          "subject": "TV",
+          "subject": "Toán",
           "teacher_id": "gvcn_4_4",
           "teacher_name": "Cô Minh Phương (4.4)"
         },
@@ -4228,7 +4228,7 @@
           "teacher_name": "Cô Minh Phương (4.4)"
         },
         "4": {
-          "subject": "Toán",
+          "subject": "LSĐL",
           "teacher_id": "gvcn_4_4",
           "teacher_name": "Cô Minh Phương (4.4)"
         },
@@ -4248,7 +4248,7 @@
           "teacher_name": "Cô Châu (Âm nhạc)"
         },
         "8": {
-          "subject": "LSĐL",
+          "subject": "TV",
           "teacher_id": "gvcn_4_4",
           "teacher_name": "Cô Minh Phương (4.4)"
         }
@@ -4393,7 +4393,7 @@
           "teacher_name": "Cô Dạ Thảo (4.5)"
         },
         "3": {
-          "subject": "TV",
+          "subject": "Toán",
           "teacher_id": "gvcn_4_5",
           "teacher_name": "Cô Dạ Thảo (4.5)"
         },
@@ -4418,7 +4418,7 @@
           "teacher_name": "GV Toán TD (3)"
         },
         "8": {
-          "subject": "Toán",
+          "subject": "NT(ÂN)",
           "teacher_id": "gvcn_4_5",
           "teacher_name": "Cô Dạ Thảo (4.5)"
         }
@@ -4502,7 +4502,7 @@
           "teacher_name": "GV KNS (2)"
         },
         "8": {
-          "subject": "NT(ÂN)",
+          "subject": "GDTC",
           "teacher_id": "gvcn_4_5",
           "teacher_name": "Cô Dạ Thảo (4.5)"
         }
@@ -4519,7 +4519,7 @@
           "teacher_name": "Cô Phượng (TA)"
         },
         "3": {
-          "subject": "GDTC",
+          "subject": "TV",
           "teacher_id": "gvcn_4_5",
           "teacher_name": "Cô Dạ Thảo (4.5)"
         },
@@ -4679,7 +4679,7 @@
       },
       "T4": {
         "1": {
-          "subject": "TV",
+          "subject": "HĐTN(CĐ)",
           "teacher_id": "gvcn_4_6",
           "teacher_name": "Cô Quỳnh Như (4.6)"
         },
@@ -4709,7 +4709,7 @@
           "teacher_name": "GV TA-BN (3)"
         },
         "7": {
-          "subject": "HĐTN(CĐ)",
+          "subject": "TV",
           "teacher_id": "gvcn_4_6",
           "teacher_name": "Cô Quỳnh Như (4.6)"
         },
@@ -5061,7 +5061,7 @@
       },
       "T3": {
         "1": {
-          "subject": "TV",
+          "subject": "Toán",
           "teacher_id": "gvcn_5_2",
           "teacher_name": "Thầy Trực (5.2)"
         },
@@ -5086,14 +5086,14 @@
           "teacher_name": "GV Toán TD (3)"
         },
         "6": {
-          "subject": "Toán",
-          "teacher_id": "gvcn_5_2",
-          "teacher_name": "Thầy Trực (5.2)"
+          "subject": "TA",
+          "teacher_id": "t_ta_trang",
+          "teacher_name": "Cô Trang (TA)"
         },
         "7": {
-          "subject": "TV",
-          "teacher_id": "gvcn_5_2",
-          "teacher_name": "Thầy Trực (5.2)"
+          "subject": "TA",
+          "teacher_id": "t_ta_trang",
+          "teacher_name": "Cô Trang (TA)"
         },
         "8": {
           "subject": "Toán",
@@ -5103,14 +5103,14 @@
       },
       "T4": {
         "1": {
-          "subject": "TA",
-          "teacher_id": "t_ta_trang",
-          "teacher_name": "Cô Trang (TA)"
+          "subject": "LSĐL",
+          "teacher_id": "gvcn_5_2",
+          "teacher_name": "Thầy Trực (5.2)"
         },
         "2": {
-          "subject": "TA",
-          "teacher_id": "t_ta_trang",
-          "teacher_name": "Cô Trang (TA)"
+          "subject": "TV",
+          "teacher_id": "gvcn_5_2",
+          "teacher_name": "Thầy Trực (5.2)"
         },
         "3": {
           "subject": "GDTC",
@@ -5118,7 +5118,7 @@
           "teacher_name": "Thầy Phong (GDTC)"
         },
         "4": {
-          "subject": "LSĐL",
+          "subject": "TV",
           "teacher_id": "gvcn_5_2",
           "teacher_name": "Thầy Trực (5.2)"
         },
@@ -5241,14 +5241,14 @@
           "teacher_name": "Cô Kim Anh (5.3)"
         },
         "3": {
-          "subject": "TA",
-          "teacher_id": "t_ta_trang",
-          "teacher_name": "Cô Trang (TA)"
+          "subject": "TV",
+          "teacher_id": "gvcn_5_3",
+          "teacher_name": "Cô Kim Anh (5.3)"
         },
         "4": {
-          "subject": "TA",
-          "teacher_id": "t_ta_trang",
-          "teacher_name": "Cô Trang (TA)"
+          "subject": "TV",
+          "teacher_id": "gvcn_5_3",
+          "teacher_name": "Cô Kim Anh (5.3)"
         },
         "5": {
           "subject": "TV",
@@ -5273,14 +5273,14 @@
       },
       "T3": {
         "1": {
-          "subject": "TV",
-          "teacher_id": "gvcn_5_3",
-          "teacher_name": "Cô Kim Anh (5.3)"
+          "subject": "TA",
+          "teacher_id": "t_ta_trang",
+          "teacher_name": "Cô Trang (TA)"
         },
         "2": {
-          "subject": "TV",
-          "teacher_id": "gvcn_5_3",
-          "teacher_name": "Cô Kim Anh (5.3)"
+          "subject": "TA",
+          "teacher_id": "t_ta_trang",
+          "teacher_name": "Cô Trang (TA)"
         },
         "3": {
           "subject": "TV",
@@ -5448,14 +5448,14 @@
           "teacher_name": "Cô Yến Nhi (TPT)"
         },
         "2": {
-          "subject": "TV",
-          "teacher_id": "gvcn_5_4",
-          "teacher_name": "Thầy Đang (5.4)"
+          "subject": "TA",
+          "teacher_id": "t_ta_tam",
+          "teacher_name": "Cô Tâm (TA)"
         },
         "3": {
-          "subject": "TV",
-          "teacher_id": "gvcn_5_4",
-          "teacher_name": "Thầy Đang (5.4)"
+          "subject": "TA",
+          "teacher_id": "t_ta_tam",
+          "teacher_name": "Cô Tâm (TA)"
         },
         "4": {
           "subject": "Toán",
@@ -5485,17 +5485,17 @@
       },
       "T3": {
         "1": {
-          "subject": "TA",
-          "teacher_id": "t_ta_tam",
-          "teacher_name": "Cô Tâm (TA)"
+          "subject": "TV",
+          "teacher_id": "gvcn_5_4",
+          "teacher_name": "Thầy Đang (5.4)"
         },
         "2": {
-          "subject": "TA",
-          "teacher_id": "t_ta_tam",
-          "teacher_name": "Cô Tâm (TA)"
+          "subject": "TV",
+          "teacher_id": "gvcn_5_4",
+          "teacher_name": "Thầy Đang (5.4)"
         },
         "3": {
-          "subject": "TV",
+          "subject": "LSĐL",
           "teacher_id": "gvcn_5_4",
           "teacher_name": "Thầy Đang (5.4)"
         },
@@ -5552,7 +5552,7 @@
           "teacher_name": "Thầy Đang (5.4)"
         },
         "6": {
-          "subject": "LSĐL",
+          "subject": "TV",
           "teacher_id": "gvcn_5_4",
           "teacher_name": "Thầy Đang (5.4)"
         },
@@ -5697,7 +5697,7 @@
       },
       "T3": {
         "1": {
-          "subject": "TV",
+          "subject": "Toán",
           "teacher_id": "gvcn_5_5",
           "teacher_name": "Cô Trâm (5.5)"
         },
@@ -5712,7 +5712,7 @@
           "teacher_name": "Cô Trâm (5.5)"
         },
         "4": {
-          "subject": "Toán",
+          "subject": "KH",
           "teacher_id": "gvcn_5_5",
           "teacher_name": "Cô Trâm (5.5)"
         },
@@ -5727,7 +5727,7 @@
           "teacher_name": "Cô Tâm (TA)"
         },
         "7": {
-          "subject": "KH",
+          "subject": "HĐTN(CĐ)",
           "teacher_id": "gvcn_5_5",
           "teacher_name": "Cô Trâm (5.5)"
         },
@@ -5759,7 +5759,7 @@
           "teacher_name": "Cô Trâm (5.5)"
         },
         "5": {
-          "subject": "HĐTN(CĐ)",
+          "subject": "TV",
           "teacher_id": "gvcn_5_5",
           "teacher_name": "Cô Trâm (5.5)"
         },
